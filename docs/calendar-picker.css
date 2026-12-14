@@ -1,0 +1,22 @@
+/* Adapted from the reference site's month tabs and photo-calendar styles.
+   Source snippets: reference-calendar.txt. Author credit: @dylanndk. */
+#picker{width:min(820px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;padding:24px 28px 20px;border-radius:14px;background:#f5f3eb}
+#picker .calendar-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#picker #heading{margin:0;text-align:center;flex:1;font:1000 italic 28px Arial;letter-spacing:-1px}
+#picker .month-arrow,#picker #cancel{height:38px;min-width:38px;background:none;border:1px solid #362e2d25;border-radius:50%;font-size:20px;padding:0}
+#picker #cancel{margin-left:8px;font-size:25px}
+#picker #week{font:bold 11px monospace;letter-spacing:1px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;margin:14px 0 7px}
+#picker #day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;grid-auto-rows:minmax(56px,1fr)}
+#picker .day{padding:4px 3px;min-height:60px;display:flex;align-items:center;justify-content:center;gap:5px;border:1px solid transparent;border-radius:3px;background:transparent;text-align:left}
+#picker .day:hover{background:#e8e4de;border-color:#362e2d20}
+#picker .day[aria-pressed=true]{background:#e8e4de;border-color:#362e2d;box-shadow:0 0 0 1px #362e2d}
+#picker .card{height:62px;width:46px;flex:none;padding:2px;background:#faf7f0;box-shadow:1px 3px 7px #362e2d25;display:flex;align-items:center;justify-content:center}
+#picker .card img{max-width:100%;max-height:100%;object-fit:contain;opacity:0;transition:opacity .12s}
+#picker .card img.ready{opacity:1}
+#picker .label{font:bold 16px/1.05 'Courier New',monospace;color:#362e2d;align-self:flex-start;padding-top:4px;min-width:19px}
+#picker .label .lunar{display:block;font:normal 10px/1.15 'Courier New',monospace;letter-spacing:-.4px;opacity:.76;margin-top:2px}
+#picker #months{display:flex;align-items:center;justify-content:space-between;gap:2px;flex-wrap:wrap;margin-top:17px;padding-top:12px;border-top:1px solid #362e2d20}
+#picker #months button{padding:8px 8px;font:bold 11px 'Courier New',monospace;position:relative;border:0;background:none;min-height:34px}
+#picker #months .active{color:#faf7f0;background:#362e2d;clip-path:polygon(0 3%,100% 0,97% 93%,6% 100%);rotate:-2deg}
+#picker .calendar-hint{font:11px 'Courier New',monospace;opacity:.65;text-align:center;margin:13px 0 0}
+@media(max-height:650px){#picker .card{height:44px;width:34px}#picker .day{min-height:48px}#picker #day-grid{grid-auto-rows:minmax(44px,1fr);gap:4px}#picker{padding:16px 24px}#picker #heading{font-size:24px}}

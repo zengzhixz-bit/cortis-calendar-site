@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3eb">
+  <meta name="description" content="Hana 的个人作品：CORTIS 日历图集，随机浏览、按日期查看，以及 Mac 自动壁纸与屏保的产品实践。">
+  <title>CORTIS Photo Diary · Hana 的个人项目</title>
+  <link rel="icon" href="assets/cortis-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="calendar-picker.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="CORTIS Photo Diary 首页"><img class="mark" src="assets/cortis-mark.svg" alt=""><img class="word" src="assets/cortis-wordmark.svg" alt="CORTIS"></a>
+    <nav aria-label="主导航"><a href="#project">关于项目</a><button id="calendar" aria-label="选择日期"><img src="assets/calendar.svg" alt="">Calendar</button></nav>
+  </header>
+
+  <main>
+    <section class="diary" aria-labelledby="diary-title">
+      <div class="intro">
+        <p class="eyebrow">PERSONAL PROJECT / HANA</p>
+        <h1 id="diary-title">给每一天，<br>留一张照片。</h1>
+        <p class="intro-copy">一本可以随手翻开的 CORTIS 图片日历。<br>随机遇见一张，或回到你选的那一天。</p>
+        <div class="controls">
+          <button class="shuffle primary" id="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-2 5-5m3-6c2-3 3-3 7-3m-4-4 4 4-4 4"/></svg><span>换一张</span></button>
+          <p class="hint">365 张照片 · 可切换日期</p>
+        </div>
+        <p id="error" role="status" aria-live="polite"></p>
+        <button class="retry" id="retry" hidden>重新加载这一天</button>
+      </div>
+      <div class="photo-area" id="photo-area" aria-busy="true">
+        <figure class="photo-frame">
+          <div id="placeholder"><span class="loading-dot"></span><span>正在翻开日历…</span></div>
+          <img id="photo" alt="" hidden>
+          <figcaption><span id="date-label">2027 / 01 / 01</span><span>PHOTO DIARY</span></figcaption>
+        </figure>
+        <p class="photo-note">✳ A LITTLE OUTSIDE THE EVERYDAY</p>
+      </div>
+    </section>
+
+    <section id="project" class="project" aria-labelledby="project-title">
+      <div class="section-heading"><p class="eyebrow">FROM A PERSONAL NEED</p><h2 id="project-title">从“想每天看一张”开始。</h2></div>
+      <p class="project-lead">我想让喜欢的照片进入日常：手机上随手浏览，电脑每天换张壁纸，闲置时按日期显示屏保。于是从一个粉丝制作的日历网站出发，把它变成自己会用的小工具。</p>
+      <div class="project-grid">
+        <article><span class="number">01 / EXPERIENCE</span><h3>浏览，而不必存图</h3><p>在原型中删掉下载和保存两个按钮，让随机浏览与按日期查看成为主要动作。页面保留纸张质感、图片月历和完整照片。</p></article>
+        <article><span class="number">02 / TWO RHYTHMS</span><h3>桌面随机，屏保按日期</h3><p>Mac 壁纸每天自动随机；手动选择只覆盖今天，次日恢复随机。屏保独立按当天日期执行，浏览时不改变它。</p></article>
+        <article><span class="number">03 / ITERATION</span><h3>从体验反馈继续改</h3><p>扩大日期入口的点击区域，区分页面标识和 App 图标，逐图核对并修正 45 张横置照片，保留完整构图。</p></article>
+      </div>
+      <div class="contribution"><strong>我的参与</strong><p>个人需求、交互取舍、视觉反馈和实际体验验收；代码实现与资源整理通过 Codex 协作完成。当前网站可体验图集，Mac 的自动壁纸和日期屏保运行在本地应用中。</p></div>
+    </section>
+  </main>
+
+  <footer class="credits" id="credits">
+    <p class="eyebrow">CREDITS & CONTACT</p>
+    <p>本项目为非官方、非商业的个人作品与学习展示，与 CORTIS、BIGHIT MUSIC、HYBE 无关联，亦未获其认可。</p>
+    <p>图集及视觉参考来自 <a href="https://cortis-2027-calendar.pages.dev/" target="_blank" rel="noopener noreferrer">CORTIS 2027 Photo Calendar</a>，原站作者 <a href="https://www.threads.com/@dylanndk" target="_blank" rel="noopener noreferrer">@dylanndk</a>。照片、品牌标识及相关素材的权利属于各自权利人；部分月历样式与图形根据原站适配。</p>
+    <p>如您是相关权利人，认为本项目使用的内容涉及侵权，或需要补充署名、更正来源，请联系 <a href="mailto:heejju0103@126.com">heejju0103@126.com</a>。收到通知后，我会尽快核实并删除或调整相关内容。</p>
+    <p class="fine-print">来源署名及删除联系说明不代表已取得相关素材授权。作品过程与原创实现不包含对第三方素材的权利主张。</p>
+    <div class="footer-bottom"><span>MADE BY HANA · WITH CODEX</span><a href="#">回到顶部 ↑</a></div>
+  </footer>
+
+  <dialog id="picker" aria-labelledby="heading">
+    <div class="calendar-top"><button class="month-arrow" id="prev-month" aria-label="上个月">←</button><h2 id="heading"></h2><button class="month-arrow" id="next-month" aria-label="下个月">→</button><button id="cancel" aria-label="关闭月历">×</button></div>
+    <div id="week"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+    <div id="day-grid" class="calendar"></div><div id="months"></div><p class="calendar-hint">点击照片，查看这一天</p>
+  </dialog>
+  <script src="app.js"></script>
+  <script src="calendar-picker.js"></script>
+</body>
+</html>
