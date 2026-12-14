@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3eb">
-  <meta name="description" content="Hana 的个人作品：CORTIS 日历图集，随机浏览、按日期查看，以及 Mac 自动壁纸与屏保的产品实践。">
-  <title>CORTIS Photo Diary · Hana 的个人项目</title>
+  <meta name="description" content="CORTIS 图片日历与 Mac 工具。浏览或保存照片，下载每日随机壁纸和按日期更换的屏保。">
+  <title>CORTIS Photo Diary · Mac 壁纸与屏保</title>
   <link rel="icon" href="assets/cortis-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="calendar-picker.css">
   <link rel="stylesheet" href="style.css">
@@ -20,11 +20,22 @@
     <section class="diary" aria-labelledby="diary-title">
       <div class="intro">
         <p class="eyebrow">PERSONAL PROJECT / HANA</p>
-        <h1 id="diary-title">给每一天，<br>留一张照片。</h1>
-        <p class="intro-copy">一本可以随手翻开的 CORTIS 图片日历。<br>随机遇见一张，或回到你选的那一天。</p>
+        <h1 id="diary-title">CORTIS 日历<br>壁纸与屏保</h1>
+        <p class="intro-copy">翻看和保存日历照片，也可以让 Mac 每天自动换一张壁纸，或在闲置时显示当天的照片。</p>
         <div class="controls">
-          <button class="shuffle primary" id="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-2 5-5m3-6c2-3 3-3 7-3m-4-4 4 4-4 4"/></svg><span>换一张</span></button>
-          <p class="hint">365 张照片 · 可切换日期</p>
+          <div class="photo-actions">
+            <button class="shuffle primary" id="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-2 5-5m3-6c2-3 3-3 7-3m-4-4 4 4-4 4"/></svg><span>换一张</span></button>
+            <button class="secondary" id="save" disabled>保存图片</button>
+          </div>
+          <div class="mac-actions" aria-label="Mac 工具下载">
+            <a href="downloads/CORTIS-Mac-Wallpaper.zip" download>自动设置壁纸 for Mac <span aria-hidden="true">↓</span></a>
+            <a href="downloads/CORTIS-Mac-ScreenSaver.zip" download>自动设置屏保 for Mac <span aria-hidden="true">↓</span></a>
+          </div>
+          <details class="install-help">
+            <summary>Mac 安装说明</summary>
+            <p>支持 macOS 13 及以上。解压 ZIP 后打开 Install.command，按回车确认。屏保安装后，在「系统设置 → 屏幕保护程序」选一次 CortisSaver。安装包尚无 Apple 公证，系统可能提示验证开发者。</p>
+            <p>壁纸每天随机，屏保每天按日期取图。两者从原日历站获取照片，需要联网。</p>
+          </details>
         </div>
         <p id="error" role="status" aria-live="polite"></p>
         <button class="retry" id="retry" hidden>重新加载这一天</button>
@@ -43,7 +54,7 @@
       <div class="section-heading"><p class="eyebrow">FROM A PERSONAL NEED</p><h2 id="project-title">从“想每天看一张”开始。</h2></div>
       <p class="project-lead">我想让喜欢的照片进入日常：手机上随手浏览，电脑每天换张壁纸，闲置时按日期显示屏保。于是从一个粉丝制作的日历网站出发，把它变成自己会用的小工具。</p>
       <div class="project-grid">
-        <article><span class="number">01 / EXPERIENCE</span><h3>浏览，而不必存图</h3><p>在原型中删掉下载和保存两个按钮，让随机浏览与按日期查看成为主要动作。页面保留纸张质感、图片月历和完整照片。</p></article>
+        <article><span class="number">01 / EXPERIENCE</span><h3>从图集到每日使用</h3><p>在网页里随手浏览，遇到喜欢的照片可以保存，也可以下载 Mac 工具，让照片每天出现在桌面或屏保上。</p></article>
         <article><span class="number">02 / TWO RHYTHMS</span><h3>桌面随机，屏保按日期</h3><p>Mac 壁纸每天自动随机；手动选择只覆盖今天，次日恢复随机。屏保独立按当天日期执行，浏览时不改变它。</p></article>
         <article><span class="number">03 / ITERATION</span><h3>从体验反馈继续改</h3><p>扩大日期入口的点击区域，区分页面标识和 App 图标，逐图核对并修正 45 张横置照片，保留完整构图。</p></article>
       </div>

@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const sourceSite='https://cortis-2027-calendar.pages.dev/';
 let dates={},thumbs={},rotations={};
 let currentKey='01-01',imageRequest=0,thumbnailRequest=0;
-let currentBlobURL=null;
+let currentBlobURL=null,currentPhotoType='';
 const thumbnailURLs=new Map();
 const keyFromToday=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getMonth()===1?Math.min(d.getDate(),28):d.getDate()).padStart(2,'0');};
 const abortAfter=ms=>{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),ms);return {signal:controller.signal,clear:()=>clearTimeout(timer)};};
@@ -33,24 +33,29 @@ async function photoBlob(path,key,maxSide){
 async function showDay(key){
  if(!dates[key])return;
  const request=++imageRequest;
- $('random').disabled=true;$('photo-area').setAttribute('aria-busy','true');$('error').textContent='';$('retry').hidden=true;
+ $('random').disabled=true;$('save').disabled=true;$('photo-area').setAttribute('aria-busy','true');$('error').textContent='';$('retry').hidden=true;
  if($('photo').hidden)$('placeholder').hidden=false;
+ let pendingURL;
  try{
   const blob=await photoBlob(dates[key],key);
   if(request!==imageRequest)return;
-  const url=URL.createObjectURL(blob),previousURL=currentBlobURL;
+  pendingURL=URL.createObjectURL(blob);
+  const previousURL=currentBlobURL;
   // Wait until the new image is decoded before retiring the old object URL.
-  const decoded=new Image();decoded.src=url;await decoded.decode();
-  if(request!==imageRequest){URL.revokeObjectURL(url);return;}
-  $('photo').src=url;$('photo').alt='CORTIS · 2027-'+key;$('photo').hidden=false;$('placeholder').hidden=true;
-  currentBlobURL=url;currentKey=key;selectedKey=key;
+  const decoded=new Image();decoded.src=pendingURL;await decoded.decode();
+  if(request!==imageRequest)return;
+  $('photo').src=pendingURL;$('photo').alt='CORTIS · 2027-'+key;$('photo').hidden=false;$('placeholder').hidden=true;
+  currentBlobURL=pendingURL;pendingURL=null;currentPhotoType=blob.type;currentKey=key;selectedKey=key;
   if(previousURL)URL.revokeObjectURL(previousURL);
   $('date-label').textContent='2027 / '+key.replace('-',' / ');
   history.replaceState(null,'','#date='+key);
  }catch(error){
   if(request!==imageRequest)return;
   $('placeholder').hidden=true;$('error').textContent='图片暂时没有加载成功，请稍后重试。';$('retry').hidden=false;$('retry').dataset.key=key;
- }finally{if(request===imageRequest){$('random').disabled=false;$('photo-area').setAttribute('aria-busy','false');}}
+ }finally{
+  if(pendingURL)URL.revokeObjectURL(pendingURL);
+  if(request===imageRequest){$('random').disabled=false;$('save').disabled=!currentBlobURL;$('photo-area').setAttribute('aria-busy','false');}
+ }
 }
 async function loadMonth(month){
  const request=++thumbnailRequest;
@@ -72,6 +77,16 @@ async function loadMonth(month){
 const send=value=>{if(value.action==='date')return showDay(value.key);if(value.action==='month')return loadMonth(value.month);};
 $('calendar').onclick=()=>showCalendar();
 $('random').onclick=()=>{const choices=Object.keys(dates).filter(key=>key!==currentKey);if(choices.length)showDay(choices[Math.floor(Math.random()*choices.length)]);};
+$('save').onclick=()=>{
+ if(!currentBlobURL)return;
+ const extension=currentPhotoType==='image/jpeg'?'jpg':'webp';
+ const link=document.createElement('a');
+ link.href=currentBlobURL;
+ link.download='CORTIS-2027-'+currentKey+'.'+extension;
+ document.body.append(link);
+ link.click();
+ link.remove();
+};
 $('retry').onclick=()=>showDay($('retry').dataset.key||currentKey);
 $('picker').addEventListener('click',event=>{if(event.target===$('picker')){const r=$('picker').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)$('picker').close();}});
 document.addEventListener('keydown',event=>{
