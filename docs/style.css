@@ -38,3 +38,50 @@
 .install-help { margin-top: 12px; font-size: 12px; color: #74695f; text-align: left; }
 .install-help summary { width: fit-content; min-height: 32px; cursor: pointer; }
 .install-help p { margin: 6px 0; }
+
+/* The logo entrance and paper reveal follow @dylanndk's reference calendar. */
+.site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: var(--paper);
+  animation: intro-paper-reveal .65s .83s cubic-bezier(.75, 0, .25, 1) both;
+}
+
+.site-intro img {
+  display: block;
+  width: min(49vw, 38vh, 390px);
+  animation: intro-logo-entrance .85s both;
+}
+
+@keyframes intro-logo-entrance {
+  0% { transform: scale(.3) rotate(12deg); opacity: 0; }
+  35% { transform: scale(1.07) rotate(-6deg); opacity: 1; }
+  60% { transform: scale(.95) rotate(-4deg); }
+  100% { transform: scale(1) rotate(-4deg); }
+}
+
+@keyframes intro-paper-reveal {
+  0% {
+    clip-path: polygon(0 0, 100% 0, 100% 110%, 75% 112%, 68% 111%, 32% 113%, 26% 110%, 0 120%);
+  }
+  100% {
+    clip-path: polygon(0 0, 100% 0, 100% -28%, 75% -22%, 68% -24%, 32% -12%, 26% -14%, 0 -1%);
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 560px) {
+  .intro-copy {
+    display: block;
+    text-align: center;
+    margin: -10px 0 -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-intro { display: none; }
+}

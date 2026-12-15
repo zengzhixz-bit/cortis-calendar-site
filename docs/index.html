@@ -7,10 +7,14 @@
   <meta name="description" content="CORTIS 图片日历与 Mac 工具。浏览或保存照片，下载每日随机壁纸和按日期更换的屏保。">
   <title>CORTIS Photo Diary · Mac 壁纸与屏保</title>
   <link rel="icon" href="assets/cortis-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/cortis-mark.svg" as="image">
   <link rel="stylesheet" href="calendar-picker.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="site-intro" aria-hidden="true">
+    <img src="assets/cortis-mark.svg" alt="">
+  </div>
   <header class="site-header">
     <a class="brand" href="#" aria-label="CORTIS Photo Diary 首页"><img class="mark" src="assets/cortis-mark.svg" alt=""><img class="word" src="assets/cortis-wordmark.svg" alt="CORTIS"></a>
     <nav aria-label="主导航"><button id="calendar" aria-label="选择日期"><img src="assets/calendar.svg" alt="">Calendar</button></nav>
@@ -20,7 +24,7 @@
     <section class="diary" aria-labelledby="diary-title">
       <div class="intro">
         <h1 id="diary-title">CORTIS 日历<br>壁纸与屏保</h1>
-        <p class="intro-copy">翻看和保存日历照片，也可以让 Mac 每天自动换一张壁纸，或在闲置时显示当天的照片。</p>
+        <p class="intro-copy" lang="en">Let‘s make color outside the lines</p>
         <div class="controls">
           <div class="photo-actions">
             <button class="shuffle primary" id="random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 5h3c5 0 7 14 12 14h3m-4-4 4 4-4 4M3 19h3c2 0 3-2 5-5m3-6c2-3 3-3 7-3m-4-4 4 4-4 4"/></svg><span>换一张</span></button>
